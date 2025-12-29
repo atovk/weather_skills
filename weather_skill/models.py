@@ -140,6 +140,14 @@ class ForecastData:
     country: str
     forecasts: List[WeatherData]
     
+    def to_dict(self) -> dict:
+        """转换为字典"""
+        return {
+            "city": self.city,
+            "country": self.country,
+            "forecasts": [f.to_dict() for f in self.forecasts]
+        }
+    
     def format_summary(self) -> str:
         """格式化输出预报摘要"""
         summary = f"\n📅 {self.city}, {self.country} 未来天气预报\n"
